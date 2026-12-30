@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA City Life</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth" class="screen">
+  <h1>GTA City<br>Life</h1>
+  <form id="form">
+    <input name="username" placeholder="Username" autocomplete="username" required>
+    <input name="email" type="email" placeholder="Email" class="reg">
+    <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <input name="confirm" type="password" placeholder="Confirm password" class="reg">
+    <button id="go">Log in</button>
+    <p id="msg" role="status"></p>
+    <button type="button" id="swap" class="link">Create an account</button>
+  </form>
+</section>
+
+<main id="game" hidden>
+  <canvas id="view"></canvas>
+  <div id="hud"><b id="money"></b><span id="stars"></span><progress id="health" max="100" aria-label="Health"></progress><span id="info"></span><br><span id="damage"></span></div>
+  <canvas id="mini" width="300" height="300"></canvas>
+  <div id="mission"></div>
+  <div id="note" role="status"></div>
+  <div id="pause" class="screen" hidden>
+    <h2 id="who"></h2>
+    <label>Suit colour <input type="color" id="shirt" value="#1c1c22"></label>
+    <label><input type="checkbox" id="night" checked> Day and night cycle</label>
+    <label><input type="checkbox" id="dof"> Depth of field</label>
+    <label>Music <input type="range" id="music" max="100" value="45"></label>
+    <label>Sound effects <input type="range" id="sfx" max="100" value="80"></label>
+    <div id="garage"></div>
+    <button id="resume">Resume</button>
+    <button id="logout">Save and log out</button>
+  </div>
+  <div id="drive">
+    <button data-d="KeyA" class="left" aria-label="Steer left">◀</button><button data-d="KeyD" class="right" aria-label="Steer right">▶</button>
+    <button data-d="KeyW" class="gas" aria-label="Accelerate">▲</button><button data-d="KeyS" class="rev" aria-label="Brake and reverse">▼</button>
+    <button data-d="Space" class="brake">BRAKE</button><button data-d="KeyH" class="horn">HORN</button><button data-d="KeyE" class="off">GET OFF</button>
+  </div>
+  <div id="stick" aria-label="Movement joystick"><i></i></div>
+  <div id="actions">
+    <button data-k="KeyF" class="fire">👊<small>Punch</small></button>
+    <button data-k="Space" class="jump" aria-label="Jump"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="25" cy="8" r="5"/><path d="M24 15l-2 13 11 3-3 9M22 28l-9 4 2 10M23 18l13-4M23 18l-13 1"/></svg></button>
+    <button data-k="KeyE" class="use">🚗<small>Enter</small></button>
+    <button data-k="ShiftLeft" class="run" aria-label="Sprint"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="30" cy="8" r="5"/><path d="M27 15l-6 13 9 7-3 10M21 28l-6 8-9 1M27 17l9 8 7-2M26 16l-11 3-3 8"/></svg></button>
+    <button data-k="KeyX" class="crouch" aria-label="Crouch"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="28" cy="13" r="5"/><path d="M25 20l-7 11 13 2-1 10M18 31l-3 10H7M25 22l11 5 7-4"/></svg></button>
+    <button data-k="KeyZ" class="prone" aria-label="Lie down"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="39" cy="24" r="5"/><path d="M33 29l-15 3-14 3M31 30l5 6h8"/></svg></button>
+    <button data-k="Escape" class="menu">⚙<small>Menu</small></button>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/BokehShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/BokehPass.js"></script>
+<script src="game.js"></script>
+
+<script src="nav.js"></script>
+<script src="npc.js"></script>
+<script src="audio.js"></script>
+<script src="features.js"></script>
+<script src="moves.js"></script>
+<script src="world.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
