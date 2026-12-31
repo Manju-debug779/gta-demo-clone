@@ -1,0 +1,79 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { font-family: "Trebuchet MS", sans-serif; color: #fff; background: #0d2438; overflow: hidden; }
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; overflow: auto; z-index: 5; }
+#auth { background: linear-gradient(#1b1f4a, #b23a78 60%, #ff9e45); }
+h1 { font: italic 900 clamp(3rem, 11vw, 6rem)/.9 Impact, sans-serif; text-align: center; text-shadow: 5px 5px #000; }
+button { padding: 12px 18px; font: bold 16px inherit; background: #ffcc33; border: 2px solid #000; cursor: pointer; }
+#view { display: block; width: 100vw; height: 100dvh; }
+#hud { position: fixed; top: 10px; right: 14px; text-align: right; text-shadow: 2px 2px #000; }
+#money { display: block; font: 34px Impact, sans-serif; color: #7ee081; }
+#mini { position: fixed; top: 10px; left: 10px; border: 3px solid #000; max-width: 35vw; }
+#note { position: fixed; top: 22%; width: 100%; text-align: center; font: 24px Impact, sans-serif; text-shadow: 2px 2px #000; pointer-events: none; }
+#pause { background: #000c; }
+#touch { display: none; position: fixed; bottom: 10px; left: 8px; right: 8px; justify-content: space-between; align-items: end; }
+#touch div { display: grid; gap: 6px; grid-template-columns: repeat(2, 64px); }
+#touch button { height: 52px; padding: 0; opacity: .75; touch-action: none; user-select: none; }
+@media (pointer: coarse) { #touch { display: flex; } }
+#stars { display: block; font-size: 26px; color: #ffcc33; }
+#health { display: block; margin-left: auto; width: 150px; accent-color: #e5484d; }
+#mission { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 90vw; padding: 8px 14px; background: #000a; text-align: center; pointer-events: none; }
+@media (pointer: coarse) { #mission { bottom: 185px; } }
+#mini.big { width: min(90vw, 80vh); max-width: none; z-index: 2; }
+/* Mobile-style controls */
+#stick { position: fixed; left: 24px; bottom: 24px; width: 140px; height: 140px; border-radius: 50%; background: #0006; border: 3px solid #fff8; touch-action: none; }
+#stick i { position: absolute; left: 42px; top: 42px; width: 50px; height: 50px; border-radius: 50%; background: #fffc; pointer-events: none; }
+#actions button { position: fixed; width: 64px; height: 64px; padding: 0; border-radius: 50%; background: #0008; color: #fff; border: 3px solid #fff8; font-size: 22px; touch-action: none; user-select: none; }
+#actions small { display: block; font-size: 11px; }
+#actions button:active, #actions button.on { background: #ffcc33; color: #000; }
+#actions .fire { right: 24px; bottom: 60px; width: 92px; height: 92px; font-size: 34px; }
+#actions .jump { right: 130px; bottom: 22px; }
+#actions .use { right: 132px; bottom: 104px; }
+#actions .run { right: 34px; bottom: 166px; }
+#actions .menu { right: 14px; top: 132px; width: 52px; height: 52px; }
+#mini { width: min(200px, 34vw, 34vh); }
+#mission { top: 8px; bottom: auto; max-width: 40vw; }
+@media (pointer: coarse) { #mission { bottom: auto; } }
+#view { touch-action: none; }
+#actions .run small::after { content: "Walking"; }
+#actions .run.on small::after { content: "Running"; }
+/* Menu sits beside the navigator so it never covers Run on short screens */
+#actions .menu { left: calc(min(200px, 34vw, 34vh) + 22px); right: auto; top: 10px; }
+#pause { justify-content: safe center; padding: 16px; }
+#garage { text-align: center; max-width: 600px; }
+#garage h3 { margin: 10px 0 6px; color: #ffcc33; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.row button { padding: 8px 10px; font-size: 14px; }
+/* Layout like the reference video: sprint on the left, stances on the right */
+#stick { width: 130px; height: 130px; left: 28px; bottom: 20px; opacity: .65; }
+#stick i { left: 37px; top: 37px; }
+#actions svg { width: 72%; height: 72%; fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+#actions button.jump, #actions button.run, #actions button.crouch, #actions button.prone { width: 74px; height: 74px; background: #0006; border-color: #fff4; }
+#actions button.jump { right: 16px; bottom: auto; top: 41%; }
+#actions button.prone { right: 14px; bottom: auto; top: calc(41% + 78px); width: 62px; height: 62px; }
+#actions button.crouch { right: 8px; bottom: 8px; }
+#actions button.run { left: 132px; right: auto; bottom: 160px; }
+#actions button:active svg, #actions button.on svg { stroke: #ffd400; }
+#actions button.fire { right: 100px; bottom: 16px; width: 80px; height: 80px; }
+#actions button.use { right: 108px; bottom: 108px; }
+#actions button:active, #actions button.on { background: #0009; color: #fff; }
+/* Upright phone: turn the whole game sideways */
+body.rot #game { position: fixed; top: 0; left: 0; width: 100vh; width: 100dvh; height: 100vw; height: 100dvw; transform-origin: top left; transform: rotate(90deg) translateY(-100%); }
+body.rot #view { width: 100%; height: 100%; }
+body.rot #mini.big { width: 80vmin; }
+#game { touch-action: none; -webkit-user-select: none; user-select: none; }
+/* Driving controls */
+#drive { display: none; }
+.driving #drive { display: block; }
+.driving #stick, .driving #actions button:not(.menu) { display: none; }
+#drive button { position: fixed; width: 78px; height: 78px; padding: 0; border-radius: 50%; border: 3px solid #fff7; background: #0007; color: #fff; font-size: 28px; touch-action: none; }
+#drive button:active { background: #ffcc33; color: #000; }
+#drive .left { left: 24px; bottom: 28px; }
+#drive .right { left: 122px; bottom: 28px; }
+#drive .gas { right: 28px; bottom: 108px; }
+#drive .rev { right: 28px; bottom: 16px; }
+#drive .brake { right: 124px; bottom: 24px; font-size: 14px; }
+#drive .horn { right: 134px; bottom: 120px; width: 58px; height: 58px; font-size: 12px; }
+#drive .off { right: 20px; bottom: 202px; width: 62px; height: 62px; font-size: 12px; }
+
+#play { font-size: 28px; padding: 16px 48px; }
